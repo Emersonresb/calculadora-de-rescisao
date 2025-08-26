@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Calculadora de Rescisão Trabalhista</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Calculadora de Rescisão Trabalhista</h1>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Dados do contrato</h2>
+      <div class="grid">
+        <label>
+          Salário mensal (R$)
+          <input id="salario" type="number" min="0" step="0.01" placeholder="3000" />
+        </label>
+
+        <label>
+          Data de admissão
+          <input id="admissao" type="date" />
+        </label>
+
+        <label>
+          Data de desligamento
+          <input id="desligamento" type="date" />
+        </label>
+
+        <label>
+          Motivo da rescisão
+          <select id="motivo">
+            <option value="sem-justa-causa">Sem justa causa (empresa)</option>
+            <option value="pedido-demissao">Pedido de demissão</option>
+            <option value="termino-contrato">Término de contrato</option>
+            <option value="justa-causa">Justa causa</option>
+          </select>
+        </label>
+
+        <label>
+          Férias vencidas?
+          <select id="feriasVencidas">
+            <option value="nao">Não</option>
+            <option value="sim">Sim</option>
+          </select>
+        </label>
+
+        <label>
+          Dias trabalhados no mês do desligamento
+          <input id="diasTrabalhadosMes" type="number" min="0" max="31" placeholder="10" />
+        </label>
+      </div>
+
+      <div class="actions">
+        <button id="btnCalcular">Calcular</button>
+        <button id="btnLimpar" class="ghost">Limpar</button>
+      </div>
+      <p id="erro" class="erro" hidden></p>
+    </section>
+
+    <section class="card">
+      <h2>Resumo</h2>
+      <div class="kpigrid">
+        <div class="kpi"><span>Total a receber</span><strong id="kpiReceber">R$ 0,00</strong></div>
+        <div class="kpi"><span>FGTS (estim.)</span><strong id="kpiFgts">R$ 0,00</strong></div>
+        <div class="kpi"><span>Multa 40% (estim.)</span><strong id="kpiMulta">R$ 0,00</strong></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Discriminação</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Verba</th>
+            <th>Valor (R$)</th>
+            <th>Observação</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+        <tfoot>
+          <tr>
+            <th>Total</th>
+            <th id="total">R$ 0,00</th>
+            <th></th>
+          </tr>
+        </tfoot>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Hipóteses do modelo</h2>
+      <ul class="muted">
+        <li>Saldo de salário: proporcional aos <strong>dias trabalhados no mês</strong> do desligamento.</li>
+        <li>13º proporcional: <code>salário × (meses trabalhados no ano corrente / 12)</code> (arredonda mês ≥ 15 dias).</li>
+        <li>Férias proporcionais: <code>salário × (meses do período aquisitivo atual / 12) + 1/3</code>.</li>
+        <li>Férias vencidas (se marcado): <code>salário + 1/3</code>.</li>
+        <li>Aviso prévio indenizado (sem justa causa): padrão <strong>30 dias</strong> (não inclui acréscimos por tempo).</li>
+        <li>FGTS estimado: <code>8% × (salário × meses de contrato)</code> (simplificação); multa 40% sobre esse FGTS (sem justa causa).</li>
+        <li>Não calcula INSS/IRRF, descontos específicos nem particularidades legais. Uso educativo.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small class="muted">Emerson Resende - Projeto calculadora rescisão • HTML + CSS + JS </small>
+  </footer>
+
+  <script src="rescisao.js"></script>
+</body>
+</html>
